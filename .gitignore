@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.checks/
+.local-ffmpeg
+.venv/
+.env*
+.vercel/
+dist/
+shortcut.zip
+takt.zip
+real-speech/comparison.zip
+my-clip/
+my-render/
+Показ проекта.md

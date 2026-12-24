@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Такт · Джеймс об учёбе · До и после</title>
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
+
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 80" fill="none">
+  <title>Такт</title>
+  <defs>
+    <linearGradient id="a" x1="12" y1="8" x2="30" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffaf36"/><stop offset=".5" stop-color="#ff692b"/><stop offset="1" stop-color="#ff3946"/>
+    </linearGradient>
+    <linearGradient id="b" x1="39" y1="15" x2="49" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff8e24"/><stop offset=".55" stop-color="#ff512c"/><stop offset="1" stop-color="#eb2357"/>
+    </linearGradient>
+    <linearGradient id="c" x1="69" y1="27" x2="61" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff6628"/><stop offset="1" stop-color="#f82150"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 14C11 5 18 2 25 6L32 10 22 69 16 72C9 76 1 71 3 62Z" fill="url(#a)"/>
+  <path d="M37 13 55 23 49 56 27 67Z" fill="url(#b)"/>
+  <path d="M60 26 71 32C79 36 79 44 71 48L54 57Z" fill="url(#c)"/>
+  <g fill="#000" fill-rule="evenodd">
+    <path d="M89 19h37v9h-13v33h-11V28H89Z"/>
+    <path d="M148 31h9v30h-9v-3.5q-3 4.3-10.1 4.3C119 61.8 119 30 138 30q6.8 0 10 4.3Zm-7.4 7.5c-9.5 0-9.5 14.8 0 14.8s9.5-14.8 0-14.8Z"/>
+    <path d="M162 31h10v11l9.2-11H193l-12.6 14.1L193.5 61H181l-9-12.1V61h-10Z"/>
+    <path d="M194 31h29v8.5h-9.5V61h-10V39.5H194Z"/>
+  </g>
+</svg>
+<a href="https://takt-editor.vercel.app/#sound">К проекту ↗</a>
+</header>
+<h1>Джеймс об учёбе</h1>
+<p>Три паузы сократились в сумме на 1,53 секунды. Для сравнения выберите одну и ту же фразу в обеих версиях.</p>
+<main>
+<div class="media">
+<section><h2>До · 14,90 с</h2><video controls playsinline src="before.mp4"></video>
+<a href="before.mp4" download>MP4</a> · <a href="before.srt" download>Исходный SRT</a></section>
+<section><h2>После · 13,37 с</h2><video controls playsinline src="after.mp4"></video>
+<a href="after.mp4" download>MP4</a> · <a href="after.srt" download>Новый SRT</a></section>
+</div>
+<article>
+<h2>Прослушать склейки</h2>
+<small>Плеер начнёт с фразы перед паузой. Второе видео при этом остановится.</small>
+<div class="row"><b>1. После Sheffield · 0,90 → 0,43 с</b>
+<button data-time="4.05">▶ До</button><button data-time="4.05">▶ После</button></div>
+<div class="row"><b>2. После English · 1,10 → 0,44 с</b>
+<button data-time="6.68">▶ До</button><button data-time="6.213">▶ После</button></div>
+<div class="row"><b>3. После lived · 0,82 → 0,42 с</b>
+<button data-time="11.90">▶ До</button><button data-time="10.767">▶ После</button></div>
+<p>Все слова слышны. После English очень тихий шипящий звук стал короче. В третьей паузе сократился вдох.</p>
+<small>Восемь русских реплик размечены вручную по исходной записи. Текст в кадре появляется с отклонением до 27 мс от нового SRT. Это точность отображения, а привязка к речи оценена на слух.</small>
+<div class="alternate"><b>Если оставить вторую паузу</b>
+Длительность составит 14,03 с. После <i>English</i> сохранится тихий конец слова.
+<a href="keep-second.mp4">Смотреть MP4</a> · <a href="keep-second.srt" download>Скачать SRT</a></div>
+</article>
+</main>
+<footer>Видео предоставила Wikitongues Inc. <a href="https://commons.wikimedia.org/wiki/File:James_speaking_West_Riding_Yorkshire_English.webm">James speaking West Riding Yorkshire English</a>, фрагмент 00:44,15–00:59,03 · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. В исходном фрагменте сохранены естественные паузы и громкость. В версии после монтажа добавлены заголовок и перевод.</footer>
+
+</html>

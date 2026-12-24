@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 80" fill="none">
+  <title>Такт</title>
+  <defs>
+    <linearGradient id="a" x1="12" y1="8" x2="30" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffaf36"/><stop offset=".5" stop-color="#ff692b"/><stop offset="1" stop-color="#ff3946"/>
+    </linearGradient>
+    <linearGradient id="b" x1="39" y1="15" x2="49" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff8e24"/><stop offset=".55" stop-color="#ff512c"/><stop offset="1" stop-color="#eb2357"/>
+    </linearGradient>
+    <linearGradient id="c" x1="69" y1="27" x2="61" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff6628"/><stop offset="1" stop-color="#f82150"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 14C11 5 18 2 25 6L32 10 22 69 16 72C9 76 1 71 3 62Z" fill="url(#a)"/>
+  <path d="M37 13 55 23 49 56 27 67Z" fill="url(#b)"/>
+  <path d="M60 26 71 32C79 36 79 44 71 48L54 57Z" fill="url(#c)"/>
+  <g fill="#000" fill-rule="evenodd">
+    <path d="M89 19h37v9h-13v33h-11V28H89Z"/>
+    <path d="M148 31h9v30h-9v-3.5q-3 4.3-10.1 4.3C119 61.8 119 30 138 30q6.8 0 10 4.3Zm-7.4 7.5c-9.5 0-9.5 14.8 0 14.8s9.5-14.8 0-14.8Z"/>
+    <path d="M162 31h10v11l9.2-11H193l-12.6 14.1L193.5 61H181l-9-12.1V61h-10Z"/>
+    <path d="M194 31h29v8.5h-9.5V61h-10V39.5H194Z"/>
+  </g>
+</svg>

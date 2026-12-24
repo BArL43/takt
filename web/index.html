@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Такт — монтаж вертикальных видео</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/editor.js" type="module"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.1 9.4a2.92 2.92 0 0 1 5.8.5c0 2-2.9 2.3-2.9 3.8m0 3h.01" /></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v4q0 3 3 3h12q3 0 3-3v-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3q0 3 3 3h12q3 0 3-3v-3"/></symbol>
+  <symbol id="i-demo" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3.5"/><path d="M6 3h12M10.6 11.5l4 2.5-4 2.5z" /></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V5q0-1 1-1h4m6 0h4q1 0 1 1v4m0 6v4q0 1-1 1h-4m-6 0H5q-1 0-1-1v-4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.8 4v5h5M4 9a8.4 8.4 0 1 1 .3 7.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.9Q5 1 8.5 3L21 10.3q2.8 1.7 0 3.4L8.5 21Q5 23 5 19.1Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="3.5" width="5" height="17" rx="1.6" stroke="none" fill="currentColor"/><rect x="14" y="3.5" width="5" height="17" rx="1.6" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 5q0-3 2.5-1.5L17 10.4q2.3 1.6 0 3.2L6.5 20.5Q4 22 4 19Z"/><path stroke-width="2.7" d="M19 4v16"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q2.6 3 0 6m3-9q5 6 0 12"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 10c-5-4-5 8 0 4m8-4c-5-4-5 8 0 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" stroke-width="3"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3.3"/><circle cx="6" cy="18" r="3.3"/><path d="m8.5 8 12.5 12M8.5 16 21 4"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path stroke-width="2.3" d="M3 10v4m4.5-9v14M12 8v8m4.5-13v18M21 9v6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="M6 3v13a2 2 0 0 0 2 2h13M3 6h13a2 2 0 0 1 2 2v13"/></symbol>
+  <symbol id="i-write" viewBox="0 0 24 24"><path d="m4 15 11-11q2-2 4 0l1 1q2 2 0 4L9 20l-6 1zM13.5 5.5l5 5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M5 8h14M5 16h14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+<noscript>Включите JavaScript для редактора или запустите монтаж командой python3 -m editor.</noscript>
+<header class="bar">
+  <div class="brand"><img src="/logo.svg" width="122" height="44" alt="Такт"></div>
+  <nav aria-label="Инструменты">
+    <span class="local"><svg><use href="#i-lock"/></svg>Локальная обработка</span>
+    <button id="examples" aria-haspopup="dialog" class="soft"><svg><use href="#i-demo"/></svg>Примеры<svg class="tiny"><use href="#i-arrow"/></svg></button>
+    <button id="help" class="icon" aria-label="Как работает редактор" aria-haspopup="dialog"><svg><use href="#i-help"/></svg></button>
+  </nav>
+</header>
+<main>
+  <section class="studio" aria-label="Просмотр и перемотка">
+    <div id="stage">
+      <div class="modes" role="group" aria-label="Режим просмотра">
+        <span id="pill"></span>
+        <button id="original" aria-pressed="false">До</button>
+        <button id="preview" aria-pressed="true">Превью</button>
+      </div>
+      <button class="glass" id="framing" aria-label="Кадрирование" title="Кадрирование" aria-controls="framePanel"><svg><use href="#i-frame"/></svg>Кадр</button>
+      <button class="icon glass" id="expand" title="На весь экран" aria-label="На весь экран"><svg><use href="#i-expand"/></svg></button>
+      <div id="screen">
+        <canvas id="matte" width="90" height="160" hidden aria-hidden="true"></canvas>
+        <video id="player" preload="auto" playsinline aria-label="Видео"></video>
+        <div id="overlay" aria-hidden="true"><div id="headText"><span></span></div><div id="subText"><span></span></div></div>
+      </div>
+      <div id="unsupported" hidden>Браузер не может показать исходник. Соберите ролик для просмотра в MP4.</div>
+    </div>
+    <div class="transport">
+      <div class="time"><span id="now">0:00</span><span class="slash">/</span><span id="duration">0:08</span></div>
+      <div class="control">
+        <button id="first" class="icon" aria-label="В начало" title="В начало"><svg><use href="#i-next"/></svg></button>
+        <button id="play" class="icon" aria-label="Воспроизвести" title="Воспроизвести (пробел)"><svg><use href="#i-play"/></svg></button>
+        <button id="last" class="icon" aria-label="В конец" title="В конец"><svg><use href="#i-next"/></svg></button>
+      </div>
+      <div class="sound">
+        <button id="speed" title="Скорость просмотра" aria-label="Скорость просмотра">1×</button>
+        <button id="mute" class="icon" aria-label="Выключить звук" title="Звук"><svg><use href="#i-volume"/></svg></button>
+      </div>
+    </div>
+    <div class="track">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div id="cursor"></div>
+      <input type="range" id="scrub" min="0" max="8" step="0.01" value="0" aria-label="Позиция в ролике">
+    </div>
+  </section>
+  <form id="editor">
+    <fieldset id="fields">
+      <section id="mainPanel" class="pane" aria-labelledby="editTitle">
+      <div class="row heading"><h1 id="editTitle">Монтаж</h1><button type="button" id="reset" title="Вернуть настройки" aria-label="Вернуть настройки" class="icon"><svg><use href="#i-reset"/></svg></button></div>
+      <input class="hidden" type="file" accept=".mp4,.mov,.webm,.mkv,.m4v" id="video">
+      <label for="video" id="drop">
+        <span class="uploadIcon"><svg><use href="#i-upload"/></svg></span>
+        <span><strong id="filename">Загрузить видео</strong><small id="spec">или перетащить файл сюда</small></span>
+      </label>
+      <div class="block">
+        <div class="row">
+          <label for="title">Заголовок</label>
+          <label class="picker">
+            <select id="titleSeconds" aria-label="Длительность заголовка">
+              <option value="0">Весь ролик</option>
+              <option value="3">Первые 3 с</option>
+            </select>
+            <svg><use href="#i-arrow"/></svg>
+          </label>
+        </div>
+        <div class="titleField"><small id="count"></small>
+        <input id="title" type="text" maxlength="48" autocomplete="off" placeholder="Название ролика" required></div>
+      </div>
+      <fieldset class="block styles">
+        <legend>Стиль заголовка</legend>
+        <label><input class="hidden" type="radio" name="style" value="sun" checked><span><b>Аа</b></span>Акцент</label>
+        <label><input class="hidden" type="radio" name="style" value="paper"><span><b>Аа</b></span>Классика</label>
+        <label><input class="hidden" type="radio" name="style" value="mint"><span><b>Аа</b></span>Постер</label>
+      </fieldset>
+      <div class="block">
+        <div class="row">
+          <label for="srt">Субтитры</label>
+          <button type="button" id="editSubs" class="inline" aria-controls="cuePanel"><svg><use href="#i-write"/></svg><span>Ввести вручную</span></button>
+        </div>
+        <div class="file">
+          <input class="hidden" type="file" id="srt" accept=".srt">
+          <label for="srt" title="Выбрать SRT"><svg><use href="#i-cc"/></svg><span id="srtname">Добавить SRT · необязательно</span></label>
+          <button type="button" class="icon" id="clear" aria-label="Убрать субтитры" title="Убрать субтитры"><svg><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <div class="row trim">
+        <button type="button" id="review" aria-controls="reviewPanel">
+          <svg><use href="#i-wave"/></svg>
+          <span>Сократить паузы<small id="trimInfo">Настроить склейки</small></span>
+          <svg class="arrow"><use href="#i-right"/></svg>
+        </button>
+        <input type="checkbox" id="trim" role="switch" aria-label="Сократить паузы" checked>
+      </div>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+      <div class="actions">
+        <button id="submit" class="primary" type="submit"><svg><use href="#i-cut"/></svg><span>Собрать ролик</span></button>
+        <a id="mp4" class="primary" hidden download="takt.mp4"><svg><use href="#i-download"/></svg>Скачать MP4</a>
+        <a id="captions" class="soft" hidden download="takt.srt" aria-label="Скачать пересчитанный SRT">SRT <svg><use href="#i-download"/></svg></a>
+      </div>
+      <small class="format" id="format" aria-live="polite">MP4 · 720 × 1280 · 9:16</small>
+      </section>
+      <section id="reviewPanel" class="pane detail" aria-labelledby="reviewTitle" hidden>
+        <div class="row heading">
+          <h2 tabindex="-1" id="reviewTitle">Паузы</h2>
+          <button type="button" id="resetPauses" class="icon" title="Вернуть стандартные настройки пауз" aria-label="Вернуть стандартные настройки пауз"><svg><use href="#i-reset"/></svg></button>
+        </div>
+        <div class="row">
+          <label for="threshold">Порог тишины</label>
+          <label class="picker">
+            <select id="threshold">
+              <option value="-42">Тихая речь · −42 дБ</option>
+              <option value="-35" selected>Обычная · −35 дБ</option>
+              <option value="-28">Шумный фон · −28 дБ</option>
+            </select>
+            <svg><use href="#i-arrow"/></svg>
+          </label>
+        </div>
+        <div class="setting">
+          <div class="row"><label for="minimum">Длина паузы от</label><output id="minimumOut" for="minimum">0,8 с</output></div>
+          <input type="range" id="minimum" min="400" max="3000" step="100" value="800">
+        </div>
+        <div class="setting">
+          <div class="row"><label for="padding">Запас у слов</label><output id="paddingOut" for="padding">0,2 с</output></div>
+          <input type="range" id="padding" min="100" max="500" step="50" value="200">
+        </div>
+        <div class="summary" aria-live="polite"><strong id="reviewTotal"></strong><small id="reviewHint"></small></div>
+        <div class="listTitle row"><h3>Склейки</h3><small>Время в исходнике</small></div>
+        <ul id="pauseList" class="items"></ul>
+        <div class="panelActions">
+          <button type="button" id="reviewDone" class="primary"><svg><use href="#i-check"/></svg>Готово</button>
+        </div>
+      </section>
+      <section id="framePanel" class="pane detail" aria-labelledby="frameTitle" hidden>
+        <div class="row heading">
+          <h2 tabindex="-1" id="frameTitle">Кадр 9:16</h2>
+          <button type="button" id="resetFrame" class="icon" title="Сбросить кадрирование" aria-label="Сбросить кадрирование"><svg><use href="#i-reset"/></svg></button>
+        </div>
+        <div class="layoutChoice" role="group" aria-label="Кадрирование">
+          <button type="button" id="crop" aria-pressed="true"><svg><use href="#i-frame"/></svg>Заполнить</button>
+          <button type="button" id="fit" aria-pressed="false"><svg><use href="#i-fit"/></svg>Вместить</button>
+        </div>
+        <p id="frameHint"></p>
+        <div class="setting" id="focusSetting">
+          <div class="row"><label for="position">Положение кадра</label><output id="positionOut" for="position">50 %</output></div>
+          <input type="range" id="position" min="0" max="100" value="50">
+          <div class="row" id="edges"><small>Слева</small><small>Справа</small></div>
+        </div>
+        <div id="locator" aria-hidden="true">
+          <canvas id="wide"></canvas><div id="viewport"></div>
+        </div>
+        <div class="panelActions">
+          <button type="button" id="frameDone" class="primary"><svg><use href="#i-check"/></svg>Готово</button>
+        </div>
+      </section>
+      <section id="cuePanel" class="pane detail" aria-labelledby="cueTitle" hidden>
+        <div class="row heading">
+          <h2 tabindex="-1" id="cueTitle">Субтитры</h2>
+          <button type="button" id="cancelCues" class="inline">Отменить</button>
+        </div>
+        <p>Время в исходнике, минуты и секунды. При сборке «Такт» сдвинет реплики вслед за речью.</p>
+        <div class="row">
+          <button type="button" id="addCue" class="soft"><svg><use href="#i-plus"/></svg>Реплика</button>
+          <small id="cueTime">0:00,000</small>
+        </div>
+        <ol id="cueList" class="items"></ol>
+        <p id="cueError" role="alert" hidden></p>
+        <div class="panelActions">
+          <button type="button" id="cueDone" class="primary"><svg><use href="#i-check"/></svg>Сохранить</button>
+        </div>
+      </section>
+    </fieldset>
+    <div id="busy" hidden>
+      <div class="row"><strong id="step" role="status">Анализируем звук…</strong>
+      <button type="button" id="cancel" class="inline">Отменить</button></div>
+      <progress id="progress" aria-label="Ход обработки" max="100"></progress>
+    </div>
+  </form>
+</main>
+<dialog id="library" aria-labelledby="libtitle">
+  <div class="row"><h2 id="libtitle">Примеры</h2><button class="icon dismiss" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+  <button class="choice" id="demo"><video src="/example/source.mp4" muted playsinline preload="auto"></video><span>Выше облаков<small>Анимация · 8 с</small></span></button>
+  <button class="choice" id="speech"><video src="/speech/source.mp4" muted playsinline preload="auto"></video><span>Джеймс об учёбе<small>Живая речь · 14,9 с</small></span></button>
+  <p>При выборе примера текущий ролик и настройки заменятся.</p>
+</dialog>
+<dialog id="guide" aria-labelledby="guidetitle">
+  <div class="row"><h2 id="guidetitle">Как собрать ролик</h2><button class="icon dismiss" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+  <p>Начните с примера или загрузите MP4, MOV, WebM, M4V или MKV до 150 МиБ и 2 минут. Добавьте заголовок и выберите стиль.</p>
+  <p>«Кадр» помогает удержать человека в центре. Чтобы сохранить края исходника, выберите «Вместить».</p>
+  <p>Загрузите SRT в UTF-8 до 128 КиБ или введите реплики вручную. Время задаётся до монтажа. При замене видео субтитры сбрасываются.</p>
+  <p>Нажмите «Сократить паузы» и прослушайте склейки. Оранжевым на шкале отмечены вырезы. Если пропало тихое окончание, увеличьте запас или оставьте паузу.</p>
+  <p>«Превью» показывает приблизительный монтаж. В режиме «После» играет готовый MP4. Пробел запускает видео, стрелки перематывают на секунду.</p>
+  <p>Обработка идёт на этом компьютере. Скачайте MP4 и SRT в течение часа, до остановки сервера.</p>
+  <p><a href="/showcase.html#sound" class="guideLink" target="_blank" rel="noopener">Послушать три версии разговора ↗</a></p>
+</dialog>
+</body>
+</html>

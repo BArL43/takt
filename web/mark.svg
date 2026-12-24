@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <title>Такт</title>
+  <defs>
+    <linearGradient id="a" x1="12" y1="8" x2="30" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffaf36"/><stop offset=".5" stop-color="#ff692b"/><stop offset="1" stop-color="#ff3946"/>
+    </linearGradient>
+    <linearGradient id="b" x1="39" y1="15" x2="49" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff8e24"/><stop offset=".55" stop-color="#ff512c"/><stop offset="1" stop-color="#eb2357"/>
+    </linearGradient>
+    <linearGradient id="c" x1="69" y1="27" x2="61" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff6628"/><stop offset="1" stop-color="#f82150"/>
+    </linearGradient>
+  </defs>
+  <path d="M10 14C11 5 18 2 25 6L32 10 22 69 16 72C9 76 1 71 3 62Z" fill="url(#a)"/>
+  <path d="M37 13 55 23 49 56 27 67Z" fill="url(#b)"/>
+  <path d="M60 26 71 32C79 36 79 44 71 48L54 57Z" fill="url(#c)"/>
+</svg>

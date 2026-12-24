@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Такт · Монтаж разговорных роликов 9:16</title>
+  <meta name="description" content="Локальный редактор на Python и FFmpeg. Посмотрите, как Такт сокращает паузы и синхронизирует субтитры. Сравните три версии одной фразы.">
+  <link rel="canonical" href="https://takt-editor.vercel.app/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Такт">
+  <meta property="og:title" content="Такт · Из разговора в ролик 9:16">
+  <meta property="og:description" content="56 секунд о том, как сократить паузы и сохранить субтитры в такт речи. Послушайте исходник и две версии монтажа.">
+  <meta property="og:url" content="https://takt-editor.vercel.app/">
+  <meta property="og:image" content="https://takt-editor.vercel.app/docs/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Такт — редактор с вертикальным видео, звуковой волной и настройками пауз">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://takt-editor.vercel.app/docs/share.jpg">
+  <link rel="icon" href="web/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs/showcase.css">
+  <script defer src="docs/showcase.js"></script>
+</head>
+<body>
+  <header class="width bar">
+    <img src="web/logo.svg" width="129" height="46" alt="Такт">
+    <nav aria-label="По странице">
+      <a href="#sound">Сравнить речь</a>
+      <a href="#math">Как устроено</a>
+      <a href="#start">Запуск</a>
+      <a class="btn" href="https://github.com/BArL43/takt">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="width hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Видеоредактор на Python и FFmpeg</p>
+        <h1 id="title">Из разговора<br>в ролик 9:16</h1>
+        <p class="intro">Такт находит длинные паузы в речи. Вы слушаете склейки, решаете, где оставить вдох, и получаете вертикальное видео с синхронными субтитрами.</p>
+        <div class="buttons">
+          <button class="btn primary" id="watch" aria-haspopup="dialog"><span class="play"></span>Смотреть демо <span>0:56</span></button>
+          <a class="more" href="#sound">Сравнить звук ↓</a>
+        </div>
+      </div>
+      <button class="screenshot" aria-label="Посмотреть запись работы в редакторе" aria-haspopup="dialog">
+        <img src="docs/editor.png" alt="Редактор Такт с вертикальным кадром, звуковой волной и настройками монтажа" width="1366" height="864" fetchpriority="high">
+      </button>
+    </section>
+
+    <section class="case" id="sound" aria-labelledby="listenHeading">
+      <div class="width desk">
+        <div class="viewer">
+          <div class="stage">
+            <video id="before" src="real-speech/before.mp4" preload="auto" playsinline controls aria-label="Исходная речь"></video>
+            <video id="after" src="real-speech/after.mp4" preload="metadata" playsinline controls aria-label="Результат автоматического монтажа" hidden></video>
+            <video id="keep-second" src="real-speech/keep-second.mp4" preload="metadata" playsinline controls aria-label="Результат с сохранённой второй паузой" hidden></video>
+          </div>
+          <div class="downloads">
+            <strong id="sampleLabel">Исходник · 14,90 с</strong>
+            <div>
+              <a id="sampleMP4" href="real-speech/before.mp4" download>MP4 ↓</a>
+              <a id="sampleSRT" href="real-speech/before.srt" download>SRT ↓</a>
+            </div>
+          </div>
+        </div>
+        <div class="listen">
+          <p class="eyebrow">Проверка на живой речи</p>
+          <h2 id="listenHeading">Когда паузу<br>стоит оставить</h2>
+          <p class="intro">Прислушайтесь к концу слова <i lang="en">English</i>. В автоматической версии шипящий звук чуть короче. Эту паузу можно вернуть одним нажатием.</p>
+          <div class="segmented" role="group" aria-label="Выберите версию записи">
+            <button data-clip="before" aria-pressed="true">Исходник</button>
+            <button data-clip="after" aria-pressed="false">Авто</button>
+            <button data-clip="keep-second" aria-pressed="false">С правкой</button>
+          </div>
+          <div class="details" aria-live="polite">
+            <strong id="pauseLength">1,10 с</strong>
+            <p id="explain">Длина паузы после <i lang="en">English</i> в оригинале.</p>
+          </div>
+          <button class="btn primary" id="sequence"><span class="play"></span><span id="sequenceLabel">Слушать три версии</span></button>
+          <small role="status" id="status">Воспроизведутся короткие отрывки одной фразы.</small>
+          <a class="more" href="real-speech/compare.html">Проверить все склейки →</a>
+        </div>
+      </div>
+    </section>
+    <section class="width method" id="math" aria-labelledby="way">
+      <div>
+        <p class="eyebrow">Как устроен монтаж</p>
+        <h2 id="way">Один список склеек<br>для видео, звука и SRT</h2>
+      </div>
+      <p class="intro">Каждый кадр соответствует 1 600 отсчётам звука при 48 кГц. Такт вырезает одинаковые интервалы на обеих дорожках. Начало и конец каждой реплики сдвигаются на длительность вырезов до этой точки.</p>
+      <dl>
+        <div><dt>447 → 401</dt><dd>кадр в автоматическом варианте. Три выреза убрали 1,53 с.</dd></div>
+        <div><dt>13,320 → 11,787 с</dt><dd>начало последней реплики в исходном и пересчитанном SRT.</dd></div>
+        <div><dt>26,33 мс</dt><dd>максимальное расхождение между временем в SRT и границей титра в кадре для восьми реплик.</dd></div>
+      </dl>
+      <p class="note">Измерения относятся к этому фрагменту. Русский перевод размечен вручную. <a id="measurements" href="https://github.com/BArL43/takt/tree/main/real-speech#readme">Методика проверки</a></p>
+    </section>
+    <section class="width setup" id="start" aria-labelledby="launch">
+      <div>
+        <p class="eyebrow">Локальный запуск</p>
+        <h2 id="launch">Попробуйте<br>со своим видео</h2>
+        <p>Видео обрабатывается на вашем компьютере. Для запуска нужны Python 3.10+ и FFmpeg с libass, libx264 и AAC.</p>
+        <a class="more" id="guide" href="https://github.com/BArL43/takt#readme">Инструкция и ограничения →</a>
+      </div>
+      <div>
+        <div class="command">
+          <pre><code>python3 app.py --check
+python3 app.py</code></pre>
+          <button class="btn" id="copy">Скопировать</button>
+        </div>
+        <small role="status" id="copied">Распакуйте проект и выполните команды в папке с app.py.</small>
+        <a class="btn primary" id="project" href="https://github.com/BArL43/takt/archive/refs/heads/main.zip">Скачать проект в ZIP ↓</a>
+      </div>
+    </section>
+  </main>
+  <footer class="width">
+    <img src="web/mark.svg" alt="" width="35" height="35">
+    <p>Проект <a href="https://github.com/BArL43">Артёма Белова</a> · <a href="https://github.com/BArL43/takt">Исходный код</a><br>Фрагмент интервью <a href="https://commons.wikimedia.org/wiki/File:James_speaking_West_Riding_Yorkshire_English.webm" lang="en">James speaking West Riding Yorkshire English</a> предоставила Wikitongues Inc · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
+    <a href="docs/takt-demo.mp4" download>Скачать демо ↓</a>
+  </footer>
+
+  <dialog id="cinema" aria-label="Запись работы в редакторе">
+    <div class="bar"><strong>Такт · Демонстрация</strong><button class="btn" id="close">Закрыть ×</button></div>
+    <video id="tour" src="docs/takt-demo.mp4" poster="docs/cover.jpg" playsinline controls preload="metadata" aria-label="Сравнение речи, настройка кадра, выбор пауз, титры и экспорт"></video>
+    <a href="docs/takt-demo.mp4" download>Скачать MP4 · 4,9 МиБ ↓</a>
+  </dialog>
+</body>
+</html>
