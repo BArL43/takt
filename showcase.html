@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Такт · Монтаж разговорных роликов 9:16</title>
-  <meta name="description" content="Локальный редактор на Python и FFmpeg. Посмотрите, как Такт сокращает паузы и синхронизирует субтитры. Сравните три версии одной фразы.">
+  <meta name="description" content="Сократите паузы в разговорном видео, добавьте заголовок и субтитры, скачайте MP4 в формате 9:16. Два пробных экспорта в браузере.">
   <link rel="canonical" href="https://takt-editor.vercel.app/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Такт">
   <meta property="og:title" content="Такт · Из разговора в ролик 9:16">
-  <meta property="og:description" content="56 секунд о том, как сократить паузы и сохранить субтитры в такт речи. Послушайте исходник и две версии монтажа.">
+  <meta property="og:description" content="Попробуйте на своём видео. Такт сокращает паузы, сдвигает субтитры вслед за речью и собирает MP4 в браузере.">
   <meta property="og:url" content="https://takt-editor.vercel.app/">
   <meta property="og:image" content="https://takt-editor.vercel.app/docs/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,20 +28,21 @@
     <nav aria-label="По странице">
       <a href="#sound">Сравнить речь</a>
       <a href="#math">Как устроено</a>
-      <a href="#start">Запуск</a>
+      <a href="#start">Для разработчиков</a>
       <a class="btn" href="https://github.com/BArL43/takt">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main>
     <section class="width hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">Видеоредактор на Python и FFmpeg</p>
+        <p class="eyebrow">Видеоредактор в браузере</p>
         <h1 id="title">Из разговора<br>в ролик 9:16</h1>
-        <p class="intro">Такт находит длинные паузы в речи. Вы слушаете склейки, решаете, где оставить вдох, и получаете вертикальное видео с синхронными субтитрами.</p>
+        <p class="intro">Такт находит длинные паузы в речи. Прослушайте склейки, оставьте нужные паузы и скачайте MP4. Титры из SRT сдвинутся вместе с речью.</p>
         <div class="buttons">
-          <button class="btn primary" id="watch" aria-haspopup="dialog"><span class="play"></span>Смотреть демо <span>0:56</span></button>
-          <a class="more" href="#sound">Сравнить звук ↓</a>
+          <a class="btn primary" id="openEditor" href="https://takt-editor.vercel.app/editor/">Смонтировать видео</a>
+          <button class="btn" id="watch" aria-haspopup="dialog"><span class="play"></span>Демо 0:56</button>
         </div>
+        <p class="offer">Два пробных экспорта. Видео остаётся на устройстве.</p>
       </div>
       <button class="screenshot" aria-label="Посмотреть запись работы в редакторе" aria-haspopup="dialog">
         <img src="docs/editor.png" alt="Редактор Такт с вертикальным кадром, звуковой волной и настройками монтажа" width="1366" height="864" fetchpriority="high">
@@ -98,9 +99,9 @@
     </section>
     <section class="width setup" id="start" aria-labelledby="launch">
       <div>
-        <p class="eyebrow">Локальный запуск</p>
-        <h2 id="launch">Попробуйте<br>со своим видео</h2>
-        <p>Видео обрабатывается на вашем компьютере. Для запуска нужны Python 3.10+ и FFmpeg с libass, libx264 и AAC.</p>
+        <p class="eyebrow">Для разработчиков</p>
+        <h2 id="launch">Локальная версия<br>на Python</h2>
+        <p>Для запуска из исходного кода нужны Python 3.10+ и FFmpeg с libass, libx264 и AAC. Веб-редактор работает без установки.</p>
         <a class="more" id="guide" href="https://github.com/BArL43/takt#readme">Инструкция и ограничения →</a>
       </div>
       <div>

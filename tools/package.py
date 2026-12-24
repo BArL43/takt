@@ -14,17 +14,22 @@ SPEECH = group("real-speech", """
     README.md compare.html compare.css compare.js
     before.mp4 before.srt after.mp4 after.srt keep-second.mp4 keep-second.srt
 """)
+ONLINE = group("web/online", """
+    plan.js engine.js worker.js trial.js examples.json
+    LiberationSans-Bold.ttf LiberationSerif-Regular.ttf OFL.txt
+""")
 PROJECT = (
     *group(".", "app.py local_jobs.py README.md .gitignore showcase.html"),
     *group("editor", "__init__.py __main__.py checks.py media.py render.py timeline.py titles.py"),
-    *group("web", "logo.svg mark.svg grain.svg index.html style.css editor.js player.js cues.js services.js timeline.js"),
+    *group("web", "logo.svg mark.svg grain.svg index.html style.css editor.js player.js cues.js services.js browser.js timeline.js"),
+    *ONLINE,
     *group("example", "source.mp4 source.srt ready/result.mp4 ready/result.srt"),
     *SPEECH,
     *group("docs", "architecture.md verification.md cover.jpg share.jpg editor.png showcase.css showcase.js takt-demo.mp4"),
     *group("tools", "__init__.py package.py site.py verify_speech.py"),
     *group("tests", """
         test_cli.py test_jobs.py test_logic.py test_media.py test_plan.py test_render.py
-        test_speech.py test_distribution.py web.mjs browser.cjs edge_cases.cjs showcase.cjs
+        test_speech.py test_distribution.py web.mjs online.mjs browser.cjs edge_cases.cjs showcase.cjs hosted.cjs
     """),
 )
 

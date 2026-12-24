@@ -1,17 +1,26 @@
-"""Build just the client-facing portfolio. No Python service is deployed."""
+"""Build the portfolio and WebAssembly editor. No Python service is deployed."""
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from .package import ROOT, SPEECH, group
+from .package import ROOT, SPEECH, ONLINE, group
 
 
 ASSETS = (
     *group("web", "logo.svg mark.svg grain.svg"),
+    *group("example", "source.mp4 source.srt"),
     *group("docs", "cover.jpg share.jpg editor.png showcase.css showcase.js takt-demo.mp4"),
     *(item for item in SPEECH if item.suffix in {".html", ".css", ".js", ".mp4", ".srt"}),
 )
-SITE = {Path("index.html"): Path("showcase.html"), **{p: p for p in ASSETS}}
+SITE = {
+    Path("index.html"): Path("showcase.html"),
+    **{p: p for p in ASSETS},
+    Path("editor/index.html"): Path("web/index.html"),
+    Path("services.js"): Path("web/browser.js"),
+    **{p.relative_to("web"): p for p in ONLINE + group("web", """
+       logo.svg mark.svg grain.svg style.css editor.js player.js cues.js timeline.js
+    """)},
+}
 
 
 def build_site(destination: Path):

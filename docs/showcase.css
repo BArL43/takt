@@ -31,8 +31,10 @@ h1,h2{letter-spacing:-.057em;line-height:1.045;font-weight:735;overflow-wrap:any
 h1{font-size:clamp(3rem,5.18vw,5.1rem)}
 h2{font-size:clamp(2.2rem,3.8vw,3.85rem)}
 .intro,.setup p:not(.eyebrow){font-size:clamp(1.03rem,1.38vw,1.32rem);line-height:1.48;letter-spacing:-.012em;max-width:30em;text-wrap:pretty}
-.buttons{margin-top:31px}
-.buttons .primary span:last-child{font-size:.85em;font-weight:480}
+.buttons{margin-top:31px;gap:12px}
+#watch{min-height:54px;font-size:.97rem;padding-inline:18px}
+#watch .play{width:13px;height:14px}
+.offer{font-size:.86rem;margin-top:13px;text-wrap:pretty;max-width:34em}
 .screenshot{padding:0;border-radius:25px;position:relative;isolation:isolate}
 .screenshot:before{position:absolute;content:"";inset:-13% -3.5%;background:radial-gradient(ellipse at 20% 40%,#ffcba4 0%,transparent 68%),radial-gradient(ellipse at 78% 54%,#b4caff,transparent 65%);filter:blur(28px);opacity:.56;z-index:-1}
 .screenshot img{display:block;width:100%;height:auto;border-radius:inherit;box-shadow:0 25px 65px -20px #30345048,0 0 0 1px #ffffffea}
@@ -79,6 +81,11 @@ dialog>a{display:inline-block;font-size:.92rem;margin:14px 5px 0}
  .downloads{gap:12px}
  .downloads>div{gap:14px}
 }
+@media(min-width:841px) and (max-width:1170px) {
+ .buttons{gap:10px}
+ #openEditor,#watch{font-size:.94rem;padding-inline:15px;min-height:50px}
+ .offer{font-size:.82rem;text-wrap:balance}
+}
 @media(max-width:840px) {
  .width{width:min(90%,640px)}
  .hero,.desk,.method,.setup{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -102,7 +109,8 @@ dialog>a{display:inline-block;font-size:.92rem;margin:14px 5px 0}
  header .btn{min-height:40px;padding:7px 14px}
  header img{width:108px;height:auto}
  .hero{padding-top:49px}
- .buttons{gap:20px}
+ .buttons{gap:10px}
+ #openEditor,#watch{font-size:.94rem;padding-inline:15px;min-height:49px}
  .segmented button{font-size:.86rem}
  .viewer{padding:13px;border-radius:24px}
  .stage video{width:min(95%,222px)}
@@ -116,5 +124,8 @@ dialog>a{display:inline-block;font-size:.92rem;margin:14px 5px 0}
  pre{font-size:.86rem}
  footer{gap:14px;align-items:flex-start}
  footer>a{margin-left:0}
+}
+@media(max-width:370px){
+ .buttons .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto} button,a{transition:none!important}button:active{transform:none}}

@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Такт — монтаж вертикальных видео</title>
+  <meta name="description" content="Загрузите короткое видео, проверьте склейки и скачайте вертикальный MP4 с заголовком и субтитрами.">
+  <meta property="og:title" content="Такт · Редактор видео 9:16">
+  <meta property="og:description" content="Сокращайте паузы и добавляйте субтитры прямо в браузере. Видео остаётся на устройстве.">
+  <meta property="og:image" content="https://takt-editor.vercel.app/docs/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/editor.js" type="module"></script>
@@ -38,7 +43,7 @@
 </svg>
 <noscript>Включите JavaScript для редактора или запустите монтаж командой python3 -m editor.</noscript>
 <header class="bar">
-  <div class="brand"><img src="/logo.svg" width="122" height="44" alt="Такт"></div>
+  <a class="brand" href="/" aria-label="Такт · О проекте"><img src="/logo.svg" width="122" height="44" alt="Такт"></a>
   <nav aria-label="Инструменты">
     <span class="local"><svg><use href="#i-lock"/></svg>Локальная обработка</span>
     <button id="examples" aria-haspopup="dialog" class="soft"><svg><use href="#i-demo"/></svg>Примеры<svg class="tiny"><use href="#i-arrow"/></svg></button>
@@ -83,7 +88,13 @@
   <form id="editor">
     <fieldset id="fields">
       <section id="mainPanel" class="pane" aria-labelledby="editTitle">
-      <div class="row heading"><h1 id="editTitle">Монтаж</h1><button type="button" id="reset" title="Вернуть настройки" aria-label="Вернуть настройки" class="icon"><svg><use href="#i-reset"/></svg></button></div>
+      <div class="row heading">
+        <h1 id="editTitle">Монтаж</h1>
+        <button id="allowance" type="button" aria-haspopup="dialog" aria-live="polite" hidden>
+          <span id="balance">Пробный доступ</span><svg><use href="#i-right"/></svg>
+        </button>
+        <button type="button" id="reset" title="Вернуть настройки" aria-label="Вернуть настройки" class="icon"><svg><use href="#i-reset"/></svg></button>
+      </div>
       <input class="hidden" type="file" accept=".mp4,.mov,.webm,.mkv,.m4v" id="video">
       <label for="video" id="drop">
         <span class="uploadIcon"><svg><use href="#i-upload"/></svg></span>
@@ -131,6 +142,7 @@
       <div id="message" role="status" aria-live="polite" hidden></div>
       <div class="actions">
         <button id="submit" class="primary" type="submit"><svg><use href="#i-cut"/></svg><span>Собрать ролик</span></button>
+        <button id="locked" class="primary" hidden type="button" aria-haspopup="dialog"><svg><use href="#i-lock"/></svg><span>Пробный доступ завершён</span></button>
         <a id="mp4" class="primary" hidden download="takt.mp4"><svg><use href="#i-download"/></svg>Скачать MP4</a>
         <a id="captions" class="soft" hidden download="takt.srt" aria-label="Скачать пересчитанный SRT">SRT <svg><use href="#i-download"/></svg></a>
       </div>
@@ -215,8 +227,8 @@
 </main>
 <dialog id="library" aria-labelledby="libtitle">
   <div class="row"><h2 id="libtitle">Примеры</h2><button class="icon dismiss" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
-  <button class="choice" id="demo"><video src="/example/source.mp4" muted playsinline preload="auto"></video><span>Выше облаков<small>Анимация · 8 с</small></span></button>
-  <button class="choice" id="speech"><video src="/speech/source.mp4" muted playsinline preload="auto"></video><span>Джеймс об учёбе<small>Живая речь · 14,9 с</small></span></button>
+  <button class="choice" id="demo"><video src="/example/source.mp4" muted playsinline preload="none"></video><span>Выше облаков<small>Анимация · 8 с</small></span></button>
+  <button class="choice" id="speech"><video src="/real-speech/before.mp4" muted playsinline preload="none"></video><span>Джеймс об учёбе<small>Живая речь · 14,9 с</small></span></button>
   <p>При выборе примера текущий ролик и настройки заменятся.</p>
 </dialog>
 <dialog id="guide" aria-labelledby="guidetitle">
@@ -226,8 +238,19 @@
   <p>Загрузите SRT в UTF-8 до 128 КиБ или введите реплики вручную. Время задаётся до монтажа. При замене видео субтитры сбрасываются.</p>
   <p>Нажмите «Сократить паузы» и прослушайте склейки. Оранжевым на шкале отмечены вырезы. Если пропало тихое окончание, увеличьте запас или оставьте паузу.</p>
   <p>«Превью» показывает приблизительный монтаж. В режиме «После» играет готовый MP4. Пробел запускает видео, стрелки перематывают на секунду.</p>
-  <p>Обработка идёт на этом компьютере. Скачайте MP4 и SRT в течение часа, до остановки сервера.</p>
-  <p><a href="/showcase.html#sound" class="guideLink" target="_blank" rel="noopener">Послушать три версии разговора ↗</a></p>
+  <p id="storageInfo">Обработка идёт на этом компьютере. Скачайте MP4 и SRT в течение часа, до остановки сервера.</p>
+  <p><a href="/#sound" class="guideLink" target="_blank" rel="noopener">Послушать три версии разговора ↗</a></p>
+</dialog>
+<dialog id="trialDialog" aria-labelledby="trialTitle">
+  <div class="row"><h2 id="trialTitle">Пробный доступ</h2><button class="icon dismiss" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+  <p id="trialDescription"></p>
+  <p>Просмотр, отмена, неудачная сборка и повторное скачивание бесплатны. Видео остаётся на устройстве. Браузер сохраняет только счётчик.</p>
+  <section id="downloads" hidden>
+    <h3>Готовые ролики</h3>
+    <p>Скачайте файлы до обновления или закрытия этой вкладки.</p>
+    <ul id="history"></ul>
+  </section>
+  <p><a class="guideLink" href="https://github.com/BArL43" target="_blank" rel="noopener">Профиль автора на GitHub ↗</a></p>
 </dialog>
 </body>
 </html>

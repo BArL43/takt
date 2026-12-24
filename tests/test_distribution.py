@@ -16,7 +16,16 @@ class DistributionTests(unittest.TestCase):
             build_site(site)
             seen = {p.relative_to(site).as_posix() for p in site.rglob("*") if p.is_file()}
             self.assertTrue({"index.html", "docs/share.jpg", "docs/takt-demo.mp4",
+                             "editor/index.html", "services.js", "online/worker.js",
+                             "online/engine.js", "online/plan.js", "online/trial.js",
+                             "online/OFL.txt", "online/LiberationSans-Bold.ttf",
+                             "online/LiberationSerif-Regular.ttf", "online/examples.json",
                              "real-speech/keep-second.srt", "real-speech/compare.html"} <= seen)
+            adapter = (site / "services.js").read_text(encoding="utf-8")
+            self.assertNotIn("/jobs", adapter)
+            self.assertIn("integrity:hashes", adapter)
+            self.assertIn("new Worker(", adapter)
+            self.assertNotIn("web/services.js", seen)
             self.assertFalse(any(name.endswith((".py", ".zip", ".md")) or name.startswith(".")
                                  for name in seen))
             for page in (site / "index.html", site / "real-speech/compare.html"):
@@ -26,6 +35,7 @@ class DistributionTests(unittest.TestCase):
                     if not asset.startswith("https://"):
                         self.assertTrue((page.parent / asset).is_file(), asset)
             home = (site / "index.html").read_text(encoding="utf-8")
+            self.assertIn('id="openEditor"', home)
             self.assertIn("https://github.com/BArL43/takt/archive/refs/heads/main.zip", home)
             self.assertIn('property="og:image"', home)
             private = site / "my-notes.txt"
@@ -42,6 +52,7 @@ class DistributionTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 names = set(archive.namelist())
                 self.assertTrue({"takt/app.py", "takt/web/index.html", "takt/showcase.html",
+                                 "takt/web/browser.js", "takt/web/online/engine.js", "takt/tests/hosted.cjs",
                                  "takt/docs/takt-demo.mp4", "takt/tests/test_logic.py"} <= names)
                 for name in names:
                     parts = Path(name).parts

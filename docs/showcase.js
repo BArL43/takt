@@ -105,4 +105,8 @@ if(location.protocol==='file:' || ['127.0.0.1','localhost'].includes(location.ho
   byId('project').href=location.protocol==='file:'?'http://127.0.0.1:8787/':'/';
   byId('project').textContent='Открыть редактор ↗';
   byId('copied').textContent='После запуска сервера откройте локальный адрес.';
+  byId('openEditor').href=byId('project').href;
+  document.querySelector('.offer').textContent='Для монтажа запустите локальный редактор на Python.';
+} else {
+  byId('openEditor').href='/editor/';
 }

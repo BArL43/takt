@@ -1,4 +1,6 @@
 // Only the local adapter speaks HTTP. Jobs return their result in the upload response.
+export const trial=null;
+
 async function request(url, method='GET', body) {
   const isFile=body instanceof Blob;
   let response;

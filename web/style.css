@@ -435,3 +435,26 @@ output,#cueTime {font-size:.88rem;font-variant-numeric:tabular-nums}
 }
 
 .guideLink {display:inline;text-decoration:underline;text-underline-offset:3px;font-weight:550}
+
+/* Hosted trial. The button opens the two in-memory downloads in this tab. */
+#allowance {background:#fff0e4;min-height:34px;min-width:0;flex-shrink:1;margin-left:auto;gap:3px;padding:6px 8px 6px 12px;border-radius:24px;font-size:.795rem;font-weight:560;letter-spacing:-.01em}
+#allowance svg {width:14px;height:14px}
+#locked {background:var(--fog);box-shadow:none;border-color:var(--line)}
+#trialDialog h2 {font-size:1.37rem;letter-spacing:-.032em;line-height:1.15}
+#downloads {margin-block:22px;padding:15px;background:var(--fog);border-radius:18px}
+#downloads p {font-size:.84rem;margin:4px 0 13px}
+#history {padding:0;margin:0}
+#history li {display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:10px 0 0;border-top:1px solid #dddddf}
+#history li+li {margin-top:10px}
+#history strong {flex:1;min-width:min(90px,100%);overflow-wrap:anywhere;font-size:.93rem}
+#history small {display:block;font-weight:450}
+#history a {padding:8px 9px;background:#fff;border-radius:12px;font-size:.82rem;font-weight:600}
+@container (max-width:21rem) {
+  #mainPanel .heading {flex-wrap:wrap;gap:5px}
+  #allowance {font-size:.75rem;padding:5px 7px}
+  #allowance svg {display:none}
+  #reset {margin-left:auto}
+}
+@container (max-width:16rem) {
+  #allowance {order:1;flex:1 1 100%}
+}

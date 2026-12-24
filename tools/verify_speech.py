@@ -107,9 +107,9 @@ def verify(video, subtitles, *, expected_frames=401):
     return rows
 
 
-def report(stem, label, frames):
+def report(stem, label, frames, folder=FIXTURE):
     print(f"{label} · {frames} кадр.")
-    rows = verify(FIXTURE / f"{stem}.mp4", FIXTURE / f"{stem}.srt", expected_frames=frames)
+    rows = verify(folder / f"{stem}.mp4", folder / f"{stem}.srt", expected_frames=frames)
     print("№  Кадры [от, до)   Ошибка титров   Сдвиг при 48 кГц   Сходство звука")
     for i, row in enumerate(rows, 1):
         print(f"{i}  [{row.first_frame:3}, {row.last_exclusive:3})   {row.boundary_error_ms:9.2f} мс"
@@ -122,5 +122,13 @@ def report(stem, label, frames):
 
 
 if __name__ == "__main__":
-    report("after", "Три склейки", 401)
-    report("keep-second", "Сохранена вторая пауза", 421)
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hosted", type=Path, help="Папка с выгрузками tests/hosted.cjs")
+    directory = parser.parse_args().hosted
+    if directory:
+        report("speech", "Веб-редактор · три склейки", 401, directory)
+        report("keep", "Веб-редактор · сохранена вторая пауза", 421, directory)
+    else:
+        report("after", "Три склейки", 401)
+        report("keep-second", "Сохранена вторая пауза", 421)

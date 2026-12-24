@@ -1,7 +1,7 @@
 import {format} from './timeline.js';
 import {CuePanel, fieldTime, parseCues} from './cues.js';
 import {jump, pause, present, rawTime} from './player.js';
-import {exampleFiles, fileAvailable, replan, Task} from './services.js';
+import {exampleFiles, fileAvailable, replan, Task, trial} from './services.js';
 
 const $=id=>document.getElementById(id);
 const form=$('editor');
@@ -12,6 +12,59 @@ let source, plan, output, task, panel='main', layout='crop';
 let srt='', cues=[], cueDraft=[], subtitleError='', subVersion=0, reading=false;
 let keep=new Set(), planVersion=0, planPending=false, timer;
 let entryPoint=null;
+let remaining=trial?null:Infinity;
+const unsaved=new Set();
+function warnBeforeLeaving(event) {
+  event.preventDefault();
+  event.returnValue=true;
+}
+
+function exportState() {
+  const final=!$('mp4').hidden;
+  $('submit').disabled=!source || !!subtitleError || reading || planPending || !remaining;
+  $('submit').hidden=final || !remaining;
+  $('locked').hidden=final || !!remaining;
+  if(!final && trial) $('format').textContent=remaining===0?
+    'Превью доступно без ограничений':remaining===null?'Для экспорта нужен доступ к хранилищу':'MP4 · 720 × 1280 · 9:16';
+}
+
+function allowance(left,error) {
+  remaining=left;
+  $('balance').textContent=error?'Нет доступа':left===2?'2 пробных экспорта':
+    left===1?'Ещё 1 экспорт':'Лимит исчерпан';
+  $('trialTitle').textContent=left===0?'Оба экспорта использованы':'Пробный доступ';
+  $('trialDescription').textContent=error || (left===0?
+    'Новые сборки недоступны. Вы можете редактировать видео и смотреть превью.':
+    (left===2?'Доступны две сборки.':'Осталась одна сборка.')+
+    ' Каждый готовый MP4, в том числе из примера, расходует один экспорт.');
+  $('locked').querySelector('span').textContent=error?'Проверить доступ':
+    $('downloads').hidden?'Пробный доступ завершён':'Мои ролики';
+  exportState();
+}
+
+function rememberResult(title,result) {
+  unsaved.add(result.video);
+  window.addEventListener('beforeunload',warnBeforeLeaving);
+  const item=document.createElement('li');
+  const label=document.createElement('strong');
+  label.textContent=title;
+  const duration=document.createElement('small');
+  duration.textContent=format(result.after);
+  label.append(duration);
+  item.append(label);
+  const n=$('history').children.length+1;
+  for(const [ext,url] of [['mp4',result.video],['srt',result.subtitles]]) {
+    if(!url) continue;
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='takt-'+n+'.'+ext;
+    link.textContent=ext.toUpperCase()+' ↓';
+    link.setAttribute('aria-label','Скачать '+title+' · '+ext.toUpperCase());
+    item.append(link);
+  }
+  $('history').prepend(item);
+  $('downloads').hidden=false;
+}
 
 function fileLabel(element,file,fallback) {
   element.title=file?file.name:fallback;
@@ -55,15 +108,13 @@ function options() {
 function refresh(reset=false) {
   const config=options();
   const final=output && output.settings===JSON.stringify(config) && panel==='main';
-  $('submit').disabled=!source || !!subtitleError || reading || planPending;
-  $('submit').hidden=!!final;
   $('mp4').hidden=!final;
+  exportState();
   $('captions').hidden=!final || !output.subtitles;
   $('count').textContent=$('title').value.length+' / 48';
-  $('format').textContent=final
-    ? format(output.before)+' → '+format(output.after)+' · '+
-      (output.cuts?'Убрано '+format(output.before-output.after):output.audio?'Без вырезов':'Без звука')
-    : 'MP4 · 720 × 1280 · 9:16';
+  if(final) $('format').textContent=format(output.before)+' → '+format(output.after)+' · '+
+    (output.cuts?'Убрано '+format(output.before-output.after):output.audio?'Без вырезов':'Без звука');
+  else if(!trial) $('format').textContent='MP4 · 720 × 1280 · 9:16';
   message(subtitleError,!!subtitleError);
   if(!source) return;
   const cuts=config.trim && panel!=='cue' ? plan.ranges : [];
@@ -234,6 +285,7 @@ function recalculate() {
       if(version===planVersion) {
         list.inert=false;
         $('reviewDone').disabled=planPending=false;
+        exportState();
         // Inert temporarily removes focus. Respect Tab presses during the request.
         if(focused && document.activeElement===document.body) {
           list.querySelector(`li[data-key="${focused}"] .decision`)?.focus({preventScroll:true});
@@ -308,7 +360,11 @@ function progress({stage,frames,total}) {
     $('step').textContent='Собираем ролик · '+percent+' %';
   } else {
     $('progress').removeAttribute('value');
-    $('step').textContent=stage==='analyzing'?'Анализируем видео…':'Читаем файл…';
+    $('step').textContent=({
+      loading:'Загружаем FFmpeg · 32 МБ…',analyzing:'Анализируем видео…',
+      preparing:'Готовим монтаж…',checking:'Проверяем MP4…',saving:'Завершаем сборку…'
+    })[stage] || 'Читаем файл…';
+    $('cancel').disabled=stage==='saving';
   }
 }
 
@@ -360,7 +416,7 @@ function load(input) {
     $('editSubs').disabled=$('srt').disabled=$('clear').disabled=false;
     fileLabel($('filename'),media.example?null:media.file,'Загрузить видео');
     const size=(media.file.size/1048576).toLocaleString('ru',{maximumFractionDigits:2})+' МиБ';
-    $('spec').textContent=media.example?'или перетащить файл сюда':size+' · Заменить видео';
+    $('spec').textContent=media.example?(trial?'До 150 МиБ и 2 минут':'или перетащить файл сюда'):size+' · Заменить видео';
     $('drop').title=media.example?'MP4, MOV, WebM, MKV · до 150 МиБ и 2 минут':media.file.name;
     await restore();
   });
@@ -397,7 +453,10 @@ function openDialog(dialog) {
     [{transform:'scale(.96)',opacity:0},{transform:'scale(1)',opacity:1}],
     {duration:180,easing:'ease-out'});
 }
-$('examples').onclick=()=>openDialog($('library'));
+$('examples').onclick=()=>{
+  for(const video of $('library').querySelectorAll('video')) video.preload='auto';
+  openDialog($('library'));
+};
 $('help').onclick=()=>openDialog($('guide'));
 for(const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.dismiss').onclick=()=>dialog.close();
@@ -435,8 +494,11 @@ form.onsubmit=async e=>{
     }
     if(job.cancelled) throw Error();
     output={...result,settings:JSON.stringify(config)};
-    $('mp4').href=result.video+'?download';
-    if(result.subtitles) $('captions').href=result.subtitles+'?download';
+    if(trial) rememberResult(config.title,result);
+    const href=url=>url.startsWith('blob:')?url:url+'?download';
+    $('mp4').href=href(result.video);
+    if(result.subtitles) $('captions').href=href(result.subtitles);
+    else $('captions').removeAttribute('href');
     refresh(true);
     if(cues.length>result.cues) message('Реплик в ролике — '+result.cues+' из '+cues.length+
       '. Остальные попали в вырезы или за границы видео.');
@@ -452,6 +514,7 @@ document.addEventListener('resultlost',()=>{
 });
 // Check the actual file even when a buffered video still plays after expiry.
 for(const link of [$('mp4'),$('captions')]) link.onclick=async event=>{
+  if(link.protocol==='blob:') return;
   event.preventDefault();
   const selected=output;
   try {
@@ -466,4 +529,19 @@ for(const link of [$('mp4'),$('captions')]) link.onclick=async event=>{
 };
 document.addEventListener('nofullscreen',()=>message('Полноэкранный режим недоступен.',true));
 $('framing').disabled=$('submit').disabled=true;
+if(trial) {
+  $('storageInfo').textContent='FFmpeg загружается при первой обработке (32 МБ). Видео обрабатывается в браузере. Доступны два пробных экспорта. Скачайте результат до закрытия или обновления вкладки.';
+  document.addEventListener('click',event=>{
+    const link=event.target.closest('a[download]');
+    if(link && unsaved.delete(link.href) && !unsaved.size) {
+      window.removeEventListener('beforeunload',warnBeforeLeaving);
+    }
+  });
+  $('allowance').hidden=false;
+  $('allowance').onclick=$('locked').onclick=()=>openDialog($('trialDialog'));
+  trial.watch(allowance);
+} else {
+  document.querySelector('.brand').href='/showcase.html';
+  document.querySelector('#guide a').href='/showcase.html#sound';
+}
 load(exampleFiles(false));
